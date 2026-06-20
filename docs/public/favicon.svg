@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Outer hexagon — watchtower frame -->
+  <path d="M16 2L28 9v14L16 30 4 23V9L16 2z" stroke="#3fb950" stroke-width="1.5" stroke-linejoin="round" fill="rgba(63,185,80,0.08)"/>
+  <!-- Inner eye / scan target -->
+  <circle cx="16" cy="16" r="4.5" stroke="#3fb950" stroke-width="1.5" fill="none"/>
+  <circle cx="16" cy="16" r="1.8" fill="#3fb950"/>
+  <!-- Scan line left -->
+  <line x1="7" y1="16" x2="10.5" y2="16" stroke="#3fb950" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Scan line right -->
+  <line x1="21.5" y1="16" x2="25" y2="16" stroke="#3fb950" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Tick top -->
+  <line x1="16" y1="7" x2="16" y2="10.5" stroke="#3fb950" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Tick bottom -->
+  <line x1="16" y1="21.5" x2="16" y2="25" stroke="#3fb950" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

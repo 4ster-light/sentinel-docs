@@ -1,0 +1,321 @@
+/* ==========================================
+   SENTINEL — VitePress custom theme
+   Palette: dark charcoal + terminal green
+   Fonts: Geist (display) + Inter (body) + JetBrains Mono
+   ========================================== */
+
+@import url('https://api.fontshare.com/v2/css?f[]=geist@400,500,600,700,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Fonts */
+  --vp-font-family-base: 'Inter', 'Helvetica Neue', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Brand — terminal green */
+  --vp-c-brand-1: #3fb950;
+  --vp-c-brand-2: #2ea043;
+  --vp-c-brand-3: #238636;
+  --vp-c-brand-soft: rgba(63, 185, 80, 0.1);
+
+  /* Nav height */
+  --vp-nav-height: 60px;
+
+  /* Code block */
+  --vp-code-font-size: 0.875rem;
+  --vp-code-line-height: 1.9;
+}
+
+/* ---------- LIGHT MODE ---------- */
+:root {
+  --vp-c-bg: #f6f7f2;
+  --vp-c-bg-soft: #eef0ea;
+  --vp-c-bg-mute: #e6e8e2;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-alt: #f0f1ec;
+
+  --vp-c-text-1: #16191a;
+  --vp-c-text-2: #4a5059;
+  --vp-c-text-3: #8b9299;
+
+  --vp-c-border: #d0d5cc;
+  --vp-c-divider: #dde0d8;
+  --vp-c-gutter: #eef0ea;
+
+  --vp-c-neutral: #4a5059;
+  --vp-c-neutral-inverse: #f6f7f2;
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+}
+
+/* ---------- DARK MODE ---------- */
+.dark {
+  --vp-c-bg: #0d1117;
+  --vp-c-bg-soft: #161b22;
+  --vp-c-bg-mute: #1c2128;
+  --vp-c-bg-elv: #1c2128;
+  --vp-c-bg-alt: #161b22;
+
+  --vp-c-text-1: #e6edf3;
+  --vp-c-text-2: #8b949e;
+  --vp-c-text-3: #6e7681;
+
+  --vp-c-border: #30363d;
+  --vp-c-divider: #21262d;
+  --vp-c-gutter: #010409;
+
+  --vp-c-neutral: #8b949e;
+  --vp-c-neutral-inverse: #0d1117;
+
+  --vp-c-brand-1: #3fb950;
+  --vp-c-brand-2: #2ea043;
+  --vp-c-brand-3: #238636;
+  --vp-c-brand-soft: rgba(63, 185, 80, 0.12);
+}
+
+/* ---------- NAV ---------- */
+.VPNav {
+  border-bottom: 1px solid var(--vp-c-border) !important;
+}
+
+.VPNav .title {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  letter-spacing: -0.01em;
+}
+
+.VPNavBarTitle .title {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- SIDEBAR ---------- */
+.VPSidebar {
+  background: var(--vp-c-bg-alt) !important;
+  border-right: 1px solid var(--vp-c-border) !important;
+}
+
+.VPSidebarItem.level-1 > .item .text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.VPSidebarItem.level-2.is-active > .item .link .text {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+}
+
+.VPSidebarItem .link:hover .text {
+  color: var(--vp-c-brand-1) !important;
+}
+
+/* ---------- CONTENT ---------- */
+.VPDoc .content {
+  max-width: 780px !important;
+}
+
+.VPDoc h1 {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  font-size: 2rem !important;
+  line-height: 1.1 !important;
+  margin-bottom: 1rem !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPDoc h2 {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  font-size: 1.35rem !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
+  padding-top: 1.5rem !important;
+  margin-top: 2.5rem !important;
+}
+
+.VPDoc h3 {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  font-size: 1.05rem !important;
+}
+
+.VPDoc p, .VPDoc li {
+  font-size: 0.975rem;
+  line-height: 1.8;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- CODE ---------- */
+.vp-code-group .tabs {
+  background: var(--vp-c-bg-soft) !important;
+  border-bottom: 1px solid var(--vp-c-border) !important;
+}
+
+div[class*='language-'] {
+  border-radius: 10px !important;
+  border: 1px solid var(--vp-c-border) !important;
+}
+
+.dark div[class*='language-'] {
+  background: #010409 !important;
+}
+
+div[class*='language-'] code {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.84rem !important;
+  line-height: 2 !important;
+}
+
+/* Inline code */
+:not(pre) > code {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.82em !important;
+  background: var(--vp-c-bg-mute) !important;
+  border: 1px solid var(--vp-c-border) !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  color: var(--vp-c-brand-1) !important;
+}
+
+/* ---------- TABLES ---------- */
+.vp-doc table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-block: 1.25rem !important;
+  font-size: 0.9rem !important;
+  display: table !important;
+  border: 1px solid var(--vp-c-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.vp-doc table th {
+  background: var(--vp-c-bg-soft) !important;
+  color: var(--vp-c-text-3) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  padding: 0.6rem 1rem !important;
+  border-bottom: 1px solid var(--vp-c-border) !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+.vp-doc table td {
+  padding: 0.65rem 1rem !important;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  vertical-align: top !important;
+  line-height: 1.6 !important;
+  font-size: 0.9rem !important;
+}
+
+.vp-doc table tr:last-child td {
+  border-bottom: none !important;
+}
+
+.vp-doc table tr:hover td {
+  background: var(--vp-c-bg-soft) !important;
+}
+
+/* ---------- CUSTOM CONTAINERS ---------- */
+.custom-block.tip {
+  border-color: var(--vp-c-brand-1) !important;
+  background: var(--vp-c-brand-soft) !important;
+}
+
+.custom-block.warning {
+  border-color: #d29922 !important;
+}
+
+/* ---------- BADGES / PILLS ---------- */
+.vp-badge {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* ---------- HOME HERO (for index.md home: true) ---------- */
+.VPHero .name {
+  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.VPHero .tagline {
+  font-size: 1.1rem !important;
+  color: var(--vp-c-text-2) !important;
+}
+
+/* ---------- FOOTER ---------- */
+.VPFooter {
+  border-top: 1px solid var(--vp-c-border) !important;
+  font-size: 0.85rem !important;
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--vp-c-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--vp-c-neutral); }
+
+/* ---------- SELECTION ---------- */
+::selection {
+  background: rgba(63, 185, 80, 0.2);
+  color: var(--vp-c-text-1);
+}
+
+/* ---------- FOCUS ---------- */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+/* ---------- LAST UPDATED ---------- */
+.VPLastUpdated {
+  font-size: 0.8rem !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  color: var(--vp-c-text-3) !important;
+}
+
+/* ---------- EDIT LINK ---------- */
+.VPDocFooter .edit-link a {
+  font-size: 0.85rem;
+  color: var(--vp-c-brand-1);
+}
+
+/* mobile table */
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------- NAV LOGO (no site title, logo only) ---------- */
+.VPNavBarTitle .title {
+  display: none !important;
+}
+
+/* Ensure logo image is crisp at nav height */
+.VPNavBarTitle .logo {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* Remove the gap that was reserved for the title text */
+.VPNavBarTitle {
+  gap: 0 !important;
+}
